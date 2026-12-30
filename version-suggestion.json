@@ -1,0 +1,46 @@
+{
+  "repo": "Identité",
+  "last_tag": null,
+  "suggestion": "minor",
+  "source": "japicmp",
+  "commit_based_guess": "minor",
+  "mismatch": false,
+  "modules": [
+    {
+      "module": "identity-api",
+      "report": "present",
+      "verdict": "minor"
+    },
+    {
+      "module": "identity-core",
+      "report": "present",
+      "verdict": "minor"
+    }
+  ],
+  "commits_since_last_tag": [
+    "test(identity): couvre la suppression avec grâce, l'inactivité RGPD et les rebonds",
+    "feat(identity): implémente la suppression avec grâce et l'inactivité RGPD",
+    "feat(identity): ajoute les colonnes de cycle de vie et RGPD dans JPA et Liquibase",
+    "feat(identity): ajoute les contrats de cycle de vie, suppression et RGPD",
+    "test(identity): couvre la création, le quota, l'acceptation et la révocation d'invitations",
+    "feat(identity): implémente la création, acceptation et révocation d'invitations",
+    "feat(identity): ajoute la persistance JPA et Liquibase pour les invitations",
+    "feat(identity): ajoute les contrats d'invitations dans identity-api",
+    "test(identity): couvre les sessions exclusives par Workspace",
+    "feat(identity): implémente l'exclusivité de session par Workspace",
+    "feat(identity): ajoute le verrouillage optimiste sur Workspace et UserWorkspace",
+    "feat(identity): ajoute les contrats de session exclusive par Workspace",
+    "test(identity): couvre Argon2id, tokens, sessions, TOTP et audit",
+    "feat(identity): ajoute la persistance JPA et Liquibase pour auth/session/MFA/audit",
+    "feat(identity): implémente les sessions opaques, la MFA TOTP et l'audit de sécurité",
+    "feat(identity): implémente Argon2id, la politique mot de passe et les jetons à usage unique",
+    "feat(identity): ajoute les contrats d'authentification, sessions, MFA et audit",
+    "test(identity): couvre EmailAddress et le service d'inscription",
+    "feat(identity): ajoute le changelog Liquibase initial",
+    "feat(identity): implémente la création atomique compte + Workspace",
+    "feat(identity): ajoute la persistance JPA dans identity-core",
+    "feat(identity): ajoute les modèles et ports du domaine dans identity-api",
+    "chore(identity): ajoute la CI, cliff.toml et la documentation de base",
+    "chore(identity): initialise la structure Maven du silo"
+  ]
+}
