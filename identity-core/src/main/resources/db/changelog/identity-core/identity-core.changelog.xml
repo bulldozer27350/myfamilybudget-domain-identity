@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.29.xsd">
+
+    <!--
+        Silo Identité (identity-core) : changelog Liquibase initial (EPIC-02, ID-001 à ID-005).
+        Tables : identity_user, identity_workspace, identity_user_workspace.
+
+        La ligne <include file="db/changelog/identity-core/identity-core.changelog.xml" relativeToChangelogFile="false"/>
+        sera ajoutée au db.changelog-master.xml de MyFamilyBudget en même temps que la dépendance
+        identity-core dans back/bootstrap/pom.xml (EPIC-03).
+    -->
+
+    <changeSet id="identity-core-1-create-tables" author="epic-02">
+        <createTable tableName="identity_user">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_identity_user"/>
+            </column>
+            <column name="email" type="VARCHAR(320)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uq_identity_user_email"/>
+            </column>
+            <column name="email_verified" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="password_hash" type="VARCHAR(255)"/>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_authenticated_at" type="TIMESTAMP WITH TIME ZONE"/>
+        </createTable>
+
+        <createTable tableName="identity_workspace">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_identity_workspace"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="status" type="VARCHAR(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <createTable tableName="identity_user_workspace">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_identity_user_workspace"/>
+            </column>
+            <column name="user_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="workspace_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="session_id" type="UUID"/>
+            <column name="enabled" type="BOOLEAN" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="identity_user_workspace"
+                baseColumnNames="user_id"
+                constraintName="fk_identity_user_workspace_user"
+                referencedTableName="identity_user"
+                referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint
+                baseTableName="identity_user_workspace"
+                baseColumnNames="workspace_id"
+                constraintName="fk_identity_user_workspace_workspace"
+                referencedTableName="identity_workspace"
+                referencedColumnNames="id"/>
+
+        <addUniqueConstraint
+                tableName="identity_user_workspace"
+                columnNames="user_id, workspace_id"
+                constraintName="uq_identity_user_workspace_pair"/>
+
+        <addUniqueConstraint
+                tableName="identity_user_workspace"
+                columnNames="user_id"
+                constraintName="uq_identity_user_workspace_user"/>
+    </changeSet>
+
+    <!--
+        ID-003 / SESS-001 : une seule session active par Workspace.
+        L'index partiel WHERE session_id IS NOT NULL est spécifique à PostgreSQL.
+    -->
+    <changeSet id="identity-core-2-unique-active-session-pg" author="epic-02" dbms="postgresql">
+        <sql>
+            CREATE UNIQUE INDEX uq_identity_user_workspace_active_session
+                ON identity_user_workspace (workspace_id)
+                WHERE session_id IS NOT NULL;
+        </sql>
+        <rollback>
+            DROP INDEX IF EXISTS uq_identity_user_workspace_active_session;
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>
