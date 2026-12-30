@@ -38,6 +38,15 @@ public class WorkspaceEntity {
     @Column(name = "version", nullable = false)
     private long version;
 
+    @Column(name = "deletion_requested_at")
+    private Instant deletionRequestedAt;
+
+    @Column(name = "deletion_requested_by_user_id")
+    private UUID deletionRequestedByUserId;
+
+    @Column(name = "scheduled_deletion_at")
+    private Instant scheduledDeletionAt;
+
     public WorkspaceEntity() {
     }
 
@@ -87,5 +96,29 @@ public class WorkspaceEntity {
 
     public void setVersion(long version) {
         this.version = version;
+    }
+
+    public Instant getDeletionRequestedAt() {
+        return deletionRequestedAt;
+    }
+
+    public void setDeletionRequestedAt(Instant deletionRequestedAt) {
+        this.deletionRequestedAt = deletionRequestedAt;
+    }
+
+    public UUID getDeletionRequestedByUserId() {
+        return deletionRequestedByUserId;
+    }
+
+    public void setDeletionRequestedByUserId(UUID deletionRequestedByUserId) {
+        this.deletionRequestedByUserId = deletionRequestedByUserId;
+    }
+
+    public Instant getScheduledDeletionAt() {
+        return scheduledDeletionAt;
+    }
+
+    public void setScheduledDeletionAt(Instant scheduledDeletionAt) {
+        this.scheduledDeletionAt = scheduledDeletionAt;
     }
 }

@@ -302,4 +302,25 @@
         </createIndex>
     </changeSet>
 
+    <!--
+        EPIC-07 (DEL-001 à DEL-004, LIFE-001, LIFE-002, RGPD/CNIL 24 mois).
+    -->
+    <changeSet id="identity-core-6-lifecycle-rgpd" author="epic-07">
+        <addColumn tableName="identity_user">
+            <column name="email_deliverability_status" type="VARCHAR(24)" defaultValue="DELIVERABLE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email_unreachable_since" type="TIMESTAMP WITH TIME ZONE"/>
+            <column name="inactivity_stage" type="VARCHAR(32)" defaultValue="NONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_inactivity_notice_at" type="TIMESTAMP WITH TIME ZONE"/>
+        </addColumn>
+        <addColumn tableName="identity_workspace">
+            <column name="deletion_requested_at" type="TIMESTAMP WITH TIME ZONE"/>
+            <column name="deletion_requested_by_user_id" type="UUID"/>
+            <column name="scheduled_deletion_at" type="TIMESTAMP WITH TIME ZONE"/>
+        </addColumn>
+    </changeSet>
+
 </databaseChangeLog>

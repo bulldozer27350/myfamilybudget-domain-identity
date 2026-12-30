@@ -1,7 +1,11 @@
 package com.moe.myfamilybudget.domain.identity.core.persistence;
 
+import com.moe.myfamilybudget.domain.identity.api.lifecycle.EmailDeliverabilityStatus;
+import com.moe.myfamilybudget.domain.identity.api.lifecycle.InactivityReminderStage;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.Instant;
@@ -32,6 +36,20 @@ public class IdentityUserEntity {
 
     @Column(name = "last_authenticated_at")
     private Instant lastAuthenticatedAt;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "email_deliverability_status", nullable = false, length = 24)
+    private EmailDeliverabilityStatus emailDeliverabilityStatus = EmailDeliverabilityStatus.DELIVERABLE;
+
+    @Column(name = "email_unreachable_since")
+    private Instant emailUnreachableSince;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "inactivity_stage", nullable = false, length = 32)
+    private InactivityReminderStage inactivityStage = InactivityReminderStage.NONE;
+
+    @Column(name = "last_inactivity_notice_at")
+    private Instant lastInactivityNoticeAt;
 
     public IdentityUserEntity() {
     }
@@ -82,5 +100,37 @@ public class IdentityUserEntity {
 
     public void setLastAuthenticatedAt(Instant lastAuthenticatedAt) {
         this.lastAuthenticatedAt = lastAuthenticatedAt;
+    }
+
+    public EmailDeliverabilityStatus getEmailDeliverabilityStatus() {
+        return emailDeliverabilityStatus;
+    }
+
+    public void setEmailDeliverabilityStatus(EmailDeliverabilityStatus emailDeliverabilityStatus) {
+        this.emailDeliverabilityStatus = emailDeliverabilityStatus;
+    }
+
+    public Instant getEmailUnreachableSince() {
+        return emailUnreachableSince;
+    }
+
+    public void setEmailUnreachableSince(Instant emailUnreachableSince) {
+        this.emailUnreachableSince = emailUnreachableSince;
+    }
+
+    public InactivityReminderStage getInactivityStage() {
+        return inactivityStage;
+    }
+
+    public void setInactivityStage(InactivityReminderStage inactivityStage) {
+        this.inactivityStage = inactivityStage;
+    }
+
+    public Instant getLastInactivityNoticeAt() {
+        return lastInactivityNoticeAt;
+    }
+
+    public void setLastInactivityNoticeAt(Instant lastInactivityNoticeAt) {
+        this.lastInactivityNoticeAt = lastInactivityNoticeAt;
     }
 }
