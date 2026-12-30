@@ -18,6 +18,8 @@
     }
   ],
   "commits_since_last_tag": [
+    "chore(ci): relance la CI sur main",
+    "chore: met a jour version-suggestion.json (REL-050) [skip ci]",
     "test(identity): couvre la suppression avec grâce, l'inactivité RGPD et les rebonds",
     "feat(identity): implémente la suppression avec grâce et l'inactivité RGPD",
     "feat(identity): ajoute les colonnes de cycle de vie et RGPD dans JPA et Liquibase",
