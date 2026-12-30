@@ -246,4 +246,60 @@
         </addColumn>
     </changeSet>
 
+    <!--
+        EPIC-05 (INV-001 à INV-003) : invitations de Workspace.
+    -->
+    <changeSet id="identity-core-5-invitations" author="epic-05">
+        <createTable tableName="identity_workspace_invitation">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_identity_workspace_invitation"/>
+            </column>
+            <column name="workspace_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="invited_by_user_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="VARCHAR(320)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="token_hash" type="VARCHAR(64)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uq_identity_invitation_token_hash"/>
+            </column>
+            <column name="status" type="VARCHAR(16)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="expires_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="accepted_at" type="TIMESTAMP WITH TIME ZONE"/>
+            <column name="revoked_at" type="TIMESTAMP WITH TIME ZONE"/>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="version" type="BIGINT" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="identity_workspace_invitation"
+                baseColumnNames="workspace_id"
+                constraintName="fk_identity_invitation_workspace"
+                referencedTableName="identity_workspace"
+                referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint
+                baseTableName="identity_workspace_invitation"
+                baseColumnNames="invited_by_user_id"
+                constraintName="fk_identity_invitation_inviter"
+                referencedTableName="identity_user"
+                referencedColumnNames="id"/>
+
+        <createIndex tableName="identity_workspace_invitation" indexName="idx_identity_invitation_ws_created">
+            <column name="workspace_id"/>
+            <column name="created_at"/>
+        </createIndex>
+    </changeSet>
+
 </databaseChangeLog>
