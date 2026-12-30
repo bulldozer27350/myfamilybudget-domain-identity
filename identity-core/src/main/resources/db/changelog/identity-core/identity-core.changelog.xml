@@ -110,4 +110,124 @@
         </rollback>
     </changeSet>
 
+    <!--
+        EPIC-03 (AUTH-001 à AUTH-005) : jetons d'action, sessions opaques, MFA TOTP et audit de sécurité.
+    -->
+    <changeSet id="identity-core-3-auth-tables" author="epic-03">
+        <createTable tableName="identity_action_token">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_identity_action_token"/>
+            </column>
+            <column name="user_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="type" type="VARCHAR(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="token_hash" type="VARCHAR(64)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uq_identity_action_token_hash"/>
+            </column>
+            <column name="expires_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="consumed_at" type="TIMESTAMP WITH TIME ZONE"/>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <createTable tableName="identity_user_session">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_identity_user_session"/>
+            </column>
+            <column name="user_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="token_hash" type="VARCHAR(64)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uq_identity_user_session_hash"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_activity_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="expires_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="revoked_at" type="TIMESTAMP WITH TIME ZONE"/>
+        </createTable>
+
+        <createTable tableName="identity_mfa_settings">
+            <column name="user_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_identity_mfa_settings"/>
+            </column>
+            <column name="enabled" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="totp_secret_base32" type="VARCHAR(128)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="enabled_at" type="TIMESTAMP WITH TIME ZONE"/>
+        </createTable>
+
+        <createTable tableName="identity_mfa_recovery_code">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_identity_mfa_recovery_code"/>
+            </column>
+            <column name="user_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="code_hash" type="VARCHAR(64)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="used_at" type="TIMESTAMP WITH TIME ZONE"/>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <createTable tableName="identity_security_audit_event">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_identity_security_audit_event"/>
+            </column>
+            <column name="user_id" type="UUID"/>
+            <column name="event_type" type="VARCHAR(48)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="occurred_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="detail" type="VARCHAR(255)"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="identity_action_token"
+                baseColumnNames="user_id"
+                constraintName="fk_identity_action_token_user"
+                referencedTableName="identity_user"
+                referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint
+                baseTableName="identity_user_session"
+                baseColumnNames="user_id"
+                constraintName="fk_identity_user_session_user"
+                referencedTableName="identity_user"
+                referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint
+                baseTableName="identity_mfa_settings"
+                baseColumnNames="user_id"
+                constraintName="fk_identity_mfa_settings_user"
+                referencedTableName="identity_user"
+                referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint
+                baseTableName="identity_mfa_recovery_code"
+                baseColumnNames="user_id"
+                constraintName="fk_identity_mfa_recovery_code_user"
+                referencedTableName="identity_user"
+                referencedColumnNames="id"/>
+    </changeSet>
+
 </databaseChangeLog>
