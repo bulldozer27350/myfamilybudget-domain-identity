@@ -9,6 +9,8 @@ public interface UserSessionRepositoryPort {
 
     UserSession save(UserSession session);
 
+    Optional<UserSession> findById(UUID id);
+
     Optional<UserSession> findByTokenHash(String tokenHash);
 
     List<UserSession> findActiveByUserId(UUID userId);
