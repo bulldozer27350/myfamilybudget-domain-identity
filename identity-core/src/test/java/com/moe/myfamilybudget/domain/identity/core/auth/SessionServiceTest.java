@@ -52,6 +52,7 @@ class SessionServiceTest {
         final Map<UUID, UserSession> store = new HashMap<>();
 
         @Override public UserSession save(UserSession s) { store.put(s.id(), s); return s; }
+        @Override public Optional<UserSession> findById(UUID id) { return Optional.ofNullable(store.get(id)); }
         @Override public Optional<UserSession> findByTokenHash(String h) {
             return store.values().stream().filter(s -> s.tokenHash().equals(h)).findFirst();
         }
