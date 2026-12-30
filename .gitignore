@@ -1,0 +1,22 @@
+# Maven
+**/target/
+target/
+.flattened-pom.xml
+**/.flattened-pom.xml
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.project
+*.prefs
+*.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
