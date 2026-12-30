@@ -20,6 +20,14 @@
     <name>identity-api</name>
     <description>API du silo Identité MyFamilyBudget (sans Spring ni JPA)</description>
 
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
     <build>
         <plugins>
             <plugin>
