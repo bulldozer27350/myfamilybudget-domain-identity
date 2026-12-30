@@ -230,4 +230,20 @@
                 referencedColumnNames="id"/>
     </changeSet>
 
+    <!--
+        EPIC-04 (SESS-002) : verrouillage optimiste sur Workspace et association user_workspace.
+    -->
+    <changeSet id="identity-core-4-optimistic-locking" author="epic-04">
+        <addColumn tableName="identity_workspace">
+            <column name="version" type="BIGINT" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <addColumn tableName="identity_user_workspace">
+            <column name="version" type="BIGINT" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
 </databaseChangeLog>
