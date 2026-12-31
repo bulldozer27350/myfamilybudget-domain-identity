@@ -67,6 +67,10 @@ public class MfaService {
         return plainCodes;
     }
 
+    public boolean isEnabled(UUID userId) {
+        return repository.findSettingsByUserId(userId).map(MfaSettings::enabled).orElse(false);
+    }
+
     public boolean verifySecondFactor(UUID userId, String codeOrRecoveryCode) {
         if (codeOrRecoveryCode == null || codeOrRecoveryCode.isBlank()) {
             return false;
