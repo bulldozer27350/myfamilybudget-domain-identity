@@ -21,7 +21,8 @@ public class JpaWorkspaceInvitationStore implements WorkspaceInvitationRepositor
 
     @Override
     public WorkspaceInvitation save(WorkspaceInvitation invitation) {
-        WorkspaceInvitationEntity entity = new WorkspaceInvitationEntity();
+        WorkspaceInvitationEntity entity = repository.findById(invitation.id())
+                .orElseGet(WorkspaceInvitationEntity::new);
         entity.setId(invitation.id());
         entity.setWorkspaceId(invitation.workspaceId());
         entity.setInvitedByUserId(invitation.invitedByUserId());

@@ -1,5 +1,6 @@
 package com.moe.myfamilybudget.domain.identity.core.persistence;
 
+import org.springframework.transaction.annotation.Transactional;
 import com.moe.myfamilybudget.domain.identity.api.EmailAddress;
 import com.moe.myfamilybudget.domain.identity.api.IdentityUser;
 import com.moe.myfamilybudget.domain.identity.api.IdentityUserRepositoryPort;
@@ -17,8 +18,17 @@ public class JpaIdentityUserStore implements IdentityUserRepositoryPort {
     }
 
     @Override
+    @Transactional
     public IdentityUser save(IdentityUser user) {
-        return IdentityPersistenceMapper.toDomain(repository.save(IdentityPersistenceMapper.toEntity(user)));
+        // Mise à jour de l'entité chargée : conserve les colonnes de cycle de vie et RGPD.
+        IdentityUserEntity entity = repository.findById(user.id()).orElseGet(IdentityUserEntity::new);
+        entity.setId(user.id());
+        entity.setEmail(user.email().value());
+        entity.setEmailVerified(user.emailVerified());
+        entity.setPasswordHash(user.passwordHash());
+        entity.setCreatedAt(user.createdAt());
+        entity.setLastAuthenticatedAt(user.lastAuthenticatedAt());
+        return IdentityPersistenceMapper.toDomain(repository.save(entity));
     }
 
     @Override

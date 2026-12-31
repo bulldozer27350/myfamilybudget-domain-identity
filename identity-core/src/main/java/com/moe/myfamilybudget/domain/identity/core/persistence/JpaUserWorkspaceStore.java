@@ -1,5 +1,6 @@
 package com.moe.myfamilybudget.domain.identity.core.persistence;
 
+import org.springframework.transaction.annotation.Transactional;
 import com.moe.myfamilybudget.domain.identity.api.UserWorkspace;
 import com.moe.myfamilybudget.domain.identity.api.UserWorkspaceRepositoryPort;
 import java.util.Optional;
@@ -16,8 +17,19 @@ public class JpaUserWorkspaceStore implements UserWorkspaceRepositoryPort {
     }
 
     @Override
+    @Transactional
     public UserWorkspace save(UserWorkspace membership) {
-        return IdentityPersistenceMapper.toDomain(repository.save(IdentityPersistenceMapper.toEntity(membership)));
+        // Mise à jour de l'entité chargée : conserve la version du verrou optimiste.
+        UserWorkspaceEntity entity = repository.findById(membership.id()).orElseGet(UserWorkspaceEntity::new);
+        entity.setId(membership.id());
+        entity.setUserId(membership.userId());
+        entity.setWorkspaceId(membership.workspaceId());
+        entity.setSessionId(membership.sessionId());
+        entity.setEnabled(membership.enabled());
+        entity.setCreatedAt(membership.createdAt());
+        entity.setUpdatedAt(membership.updatedAt());
+        // Flush immédiat : libère l'ancienne session avant d'en attribuer une autre (index unique).
+        return IdentityPersistenceMapper.toDomain(repository.saveAndFlush(entity));
     }
 
     @Override
