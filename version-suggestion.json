@@ -18,6 +18,9 @@
     }
   ],
   "commits_since_last_tag": [
+    "feat(auth): ajoute la connexion, la validation d'e-mail et la réinitialisation du mot de passe",
+    "fix(identity): ajoute les adaptateurs JPA manquants et préserve les verrous optimistes",
+    "chore: met a jour version-suggestion.json (REL-050) [skip ci]",
     "chore(ci): relance la CI sur main",
     "chore: met a jour version-suggestion.json (REL-050) [skip ci]",
     "test(identity): couvre la suppression avec grâce, l'inactivité RGPD et les rebonds",
