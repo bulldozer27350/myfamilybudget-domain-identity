@@ -12,6 +12,7 @@ import com.moe.myfamilybudget.domain.identity.api.auth.InvalidCredentialsExcepti
 import com.moe.myfamilybudget.domain.identity.api.auth.MfaRequiredException;
 import com.moe.myfamilybudget.domain.identity.api.auth.PasswordHasherPort;
 import com.moe.myfamilybudget.domain.identity.api.auth.SecurityEventType;
+import com.moe.myfamilybudget.domain.identity.api.auth.TooManyLoginAttemptsException;
 import com.moe.myfamilybudget.domain.identity.api.auth.WorkspaceAlreadyLockedException;
 import com.moe.myfamilybudget.domain.identity.api.auth.WorkspaceSessionService;
 import com.moe.myfamilybudget.domain.identity.api.lifecycle.AccountLifecycleService;
@@ -62,7 +63,15 @@ public class LoginService {
             throw new InvalidCredentialsException();
         }
         EmailAddress email = new EmailAddress(rawEmail);
-        rateLimiter.checkAllowed(email);
+        try {
+            rateLimiter.checkAllowed(email);
+        } catch (TooManyLoginAttemptsException e) {
+            // Compte verrouillé après trop d'échecs (brute force possible) : sans cette trace,
+            // l'événement ne laissait aucune trace, ni en base ni dans les logs.
+            UUID throttledUserId = users.findByEmail(email).map(IdentityUser::id).orElse(null);
+            auditService.record(throttledUserId, SecurityEventType.LOGIN_THROTTLED, null);
+            throw e;
+        }
 
         IdentityUser user = users.findByEmail(email).orElse(null);
         // Vérification systématique : ne révèle pas l'existence du compte par le temps de réponse.
