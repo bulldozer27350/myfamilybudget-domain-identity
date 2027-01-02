@@ -2,8 +2,10 @@ package com.moe.myfamilybudget.domain.identity.core.auth;
 
 import com.moe.myfamilybudget.domain.identity.api.auth.SecurityAuditEvent;
 import com.moe.myfamilybudget.domain.identity.api.auth.SecurityAuditRepositoryPort;
+import com.moe.myfamilybudget.domain.identity.api.auth.SecurityAuditSearchCriteria;
 import com.moe.myfamilybudget.domain.identity.api.auth.SecurityEventType;
 import java.time.Clock;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import org.slf4j.Logger;
@@ -53,5 +55,14 @@ public class SecurityAuditService {
             LOG.info("Événement de sécurité : user={} type={} detail={}", userId, eventType, detail);
         }
         return event;
+    }
+
+    /**
+     * Consultation paginée de l'historique d'audit, pour le futur endpoint
+     * /admin/security-events (observabilité). Ne journalise rien de plus : il ne s'agit que
+     * d'une lecture.
+     */
+    public List<SecurityAuditEvent> search(SecurityAuditSearchCriteria criteria) {
+        return repository.search(criteria);
     }
 }

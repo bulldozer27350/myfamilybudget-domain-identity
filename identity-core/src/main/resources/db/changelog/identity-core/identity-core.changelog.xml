@@ -338,4 +338,21 @@
         </addColumn>
     </changeSet>
 
+    <!--
+        Futur endpoint /admin/security-events (tableau de bord d'observabilité) : recherche
+        paginée filtrable par utilisateur et triée par date decroissante (voir
+        SpringDataSecurityAuditEventRepository#search). Sans ces index, chaque appel deviendrait
+        un scan complet de la table, qui grossit en continu (connexion, MFA, sessions...).
+    -->
+    <changeSet id="identity-core-8-security-audit-event-indexes" author="dashboard-observabilite">
+        <createIndex indexName="idx_identity_security_audit_event_occurred_at"
+                     tableName="identity_security_audit_event">
+            <column name="occurred_at" descending="true"/>
+        </createIndex>
+        <createIndex indexName="idx_identity_security_audit_event_user_id"
+                     tableName="identity_security_audit_event">
+            <column name="user_id"/>
+        </createIndex>
+    </changeSet>
+
 </databaseChangeLog>

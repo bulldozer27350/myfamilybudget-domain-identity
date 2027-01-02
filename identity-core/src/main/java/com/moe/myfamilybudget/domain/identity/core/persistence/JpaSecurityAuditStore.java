@@ -1,9 +1,13 @@
 package com.moe.myfamilybudget.domain.identity.core.persistence;
 
+import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import com.moe.myfamilybudget.domain.identity.api.auth.SecurityAuditEvent;
 import com.moe.myfamilybudget.domain.identity.api.auth.SecurityAuditRepositoryPort;
+import com.moe.myfamilybudget.domain.identity.api.auth.SecurityAuditSearchCriteria;
 
 @Repository
 public class JpaSecurityAuditStore implements SecurityAuditRepositoryPort {
@@ -30,5 +34,26 @@ public class JpaSecurityAuditStore implements SecurityAuditRepositoryPort {
                 : detail);
         repository.save(entity);
         return event;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<SecurityAuditEvent> search(SecurityAuditSearchCriteria criteria) {
+        Page<SecurityAuditEventEntity> page = repository.search(
+                criteria.userId(),
+                criteria.eventType(),
+                criteria.from(),
+                criteria.to(),
+                PageRequest.of(criteria.pageNumber(), criteria.pageSize()));
+        return page.map(this::toDomain).getContent();
+    }
+
+    private SecurityAuditEvent toDomain(SecurityAuditEventEntity entity) {
+        return new SecurityAuditEvent(
+                entity.getId(),
+                entity.getUserId(),
+                entity.getEventType(),
+                entity.getOccurredAt(),
+                entity.getDetail());
     }
 }
