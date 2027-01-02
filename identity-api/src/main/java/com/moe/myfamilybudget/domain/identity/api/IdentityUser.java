@@ -13,11 +13,13 @@ public record IdentityUser(
         boolean emailVerified,
         String passwordHash,
         Instant createdAt,
-        Instant lastAuthenticatedAt
+        Instant lastAuthenticatedAt,
+        UserRole role
 ) {
     public IdentityUser {
         Objects.requireNonNull(id, "id est obligatoire");
         Objects.requireNonNull(email, "email est obligatoire");
         Objects.requireNonNull(createdAt, "createdAt est obligatoire");
+        Objects.requireNonNull(role, "role est obligatoire");
     }
 }

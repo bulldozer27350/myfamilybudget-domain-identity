@@ -20,7 +20,8 @@ public final class IdentityPersistenceMapper {
                 entity.isEmailVerified(),
                 entity.getPasswordHash(),
                 entity.getCreatedAt(),
-                entity.getLastAuthenticatedAt());
+                entity.getLastAuthenticatedAt(),
+                entity.getRole());
     }
 
     public static IdentityUserEntity toEntity(IdentityUser domain) {
@@ -31,6 +32,7 @@ public final class IdentityPersistenceMapper {
         entity.setPasswordHash(domain.passwordHash());
         entity.setCreatedAt(domain.createdAt());
         entity.setLastAuthenticatedAt(domain.lastAuthenticatedAt());
+        entity.setRole(domain.role());
         return entity;
     }
 

@@ -4,6 +4,7 @@ import com.moe.myfamilybudget.domain.identity.api.EmailAddress;
 import com.moe.myfamilybudget.domain.identity.api.EmailAlreadyInUseException;
 import com.moe.myfamilybudget.domain.identity.api.IdentityUser;
 import com.moe.myfamilybudget.domain.identity.api.IdentityUserRepositoryPort;
+import com.moe.myfamilybudget.domain.identity.api.UserRole;
 import com.moe.myfamilybudget.domain.identity.api.UserWorkspace;
 import com.moe.myfamilybudget.domain.identity.api.UserWorkspaceRepositoryPort;
 import com.moe.myfamilybudget.domain.identity.api.auth.SecurityEventType;
@@ -124,7 +125,7 @@ public class DefaultWorkspaceInvitationService implements WorkspaceInvitationSer
         }
 
         IdentityUser user = userRepository.save(new IdentityUser(
-                UUID.randomUUID(), email, false, passwordHash, now, null));
+                UUID.randomUUID(), email, false, passwordHash, now, null, UserRole.USER));
         UserWorkspace membership = userWorkspaceRepository.save(new UserWorkspace(
                 UUID.randomUUID(), user.id(), invitation.workspaceId(), null, true, now, now));
         WorkspaceInvitation accepted = invitationRepository.save(

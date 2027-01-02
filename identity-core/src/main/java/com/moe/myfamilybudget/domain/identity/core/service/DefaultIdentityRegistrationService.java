@@ -6,6 +6,7 @@ import com.moe.myfamilybudget.domain.identity.api.IdentityRegistrationService;
 import com.moe.myfamilybudget.domain.identity.api.IdentityUser;
 import com.moe.myfamilybudget.domain.identity.api.IdentityUserRepositoryPort;
 import com.moe.myfamilybudget.domain.identity.api.UserAlreadyAssignedToWorkspaceException;
+import com.moe.myfamilybudget.domain.identity.api.UserRole;
 import com.moe.myfamilybudget.domain.identity.api.UserWorkspace;
 import com.moe.myfamilybudget.domain.identity.api.UserWorkspaceRepositoryPort;
 import com.moe.myfamilybudget.domain.identity.api.Workspace;
@@ -66,7 +67,8 @@ public class DefaultIdentityRegistrationService implements IdentityRegistrationS
                 false,
                 passwordHash,
                 now,
-                null));
+                null,
+                UserRole.USER));
 
         Workspace workspace = workspaceRepository.save(new Workspace(
                 UUID.randomUUID(),

@@ -4,6 +4,7 @@ import com.moe.myfamilybudget.domain.identity.api.EmailAddress;
 import com.moe.myfamilybudget.domain.identity.api.EmailAlreadyInUseException;
 import com.moe.myfamilybudget.domain.identity.api.IdentityUser;
 import com.moe.myfamilybudget.domain.identity.api.IdentityUserRepositoryPort;
+import com.moe.myfamilybudget.domain.identity.api.UserRole;
 import com.moe.myfamilybudget.domain.identity.api.UserWorkspace;
 import com.moe.myfamilybudget.domain.identity.api.UserWorkspaceRepositoryPort;
 import com.moe.myfamilybudget.domain.identity.api.auth.SecurityAuditEvent;
@@ -43,7 +44,8 @@ class DefaultWorkspaceInvitationServiceTest {
         TestHarness h = new TestHarness();
         UUID ws = UUID.randomUUID();
         UUID inviter = UUID.randomUUID();
-        h.users.save(new IdentityUser(inviter, new EmailAddress("owner@example.fr"), true, "hash", h.now.get(), null));
+        h.users.save(new IdentityUser(inviter, new EmailAddress("owner@example.fr"), true, "hash", h.now.get(), null,
+                UserRole.USER));
 
         assertThrows(EmailAlreadyInUseException.class,
                 () -> h.service.createInvitation(ws, inviter, new EmailAddress("OWNER@example.fr")));

@@ -59,7 +59,7 @@ public class AccountRecoveryService {
         ActionToken token = tokens.consumeToken(rawToken, TokenType.EMAIL_VERIFICATION);
         IdentityUser user = users.findById(token.userId()).orElseThrow(InvalidOrExpiredTokenException::new);
         users.save(new IdentityUser(user.id(), user.email(), true, user.passwordHash(),
-                user.createdAt(), user.lastAuthenticatedAt()));
+                user.createdAt(), user.lastAuthenticatedAt(), user.role()));
         auditService.record(user.id(), SecurityEventType.EMAIL_VERIFIED, null);
     }
 
@@ -70,7 +70,7 @@ public class AccountRecoveryService {
         IdentityUser user = users.findById(token.userId()).orElseThrow(InvalidOrExpiredTokenException::new);
         // Le lien reçu par e-mail prouve aussi la possession de l'adresse.
         users.save(new IdentityUser(user.id(), user.email(), true, passwordHasher.hash(newPassword),
-                user.createdAt(), user.lastAuthenticatedAt()));
+                user.createdAt(), user.lastAuthenticatedAt(), user.role()));
         sessionService.revokeAllSessions(user.id());
         auditService.record(user.id(), SecurityEventType.PASSWORD_CHANGED, "reset");
     }

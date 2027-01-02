@@ -29,7 +29,8 @@ public class SecurityAuditService {
             SecurityEventType.ACCOUNT_DELETED,
             SecurityEventType.WORKSPACE_PURGED,
             SecurityEventType.INACTIVITY_DELETION_TRIGGERED,
-            SecurityEventType.EMAIL_MARKED_UNREACHABLE);
+            SecurityEventType.EMAIL_MARKED_UNREACHABLE,
+            SecurityEventType.ROLE_CHANGED);
 
     private final SecurityAuditRepositoryPort repository;
     private final Clock clock;

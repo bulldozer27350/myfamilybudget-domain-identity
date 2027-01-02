@@ -1,5 +1,6 @@
 package com.moe.myfamilybudget.domain.identity.core.persistence;
 
+import com.moe.myfamilybudget.domain.identity.api.UserRole;
 import com.moe.myfamilybudget.domain.identity.api.lifecycle.EmailDeliverabilityStatus;
 import com.moe.myfamilybudget.domain.identity.api.lifecycle.InactivityReminderStage;
 import jakarta.persistence.Column;
@@ -36,6 +37,10 @@ public class IdentityUserEntity {
 
     @Column(name = "last_authenticated_at")
     private Instant lastAuthenticatedAt;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role", nullable = false, length = 16)
+    private UserRole role = UserRole.USER;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "email_deliverability_status", nullable = false, length = 24)
@@ -100,6 +105,14 @@ public class IdentityUserEntity {
 
     public void setLastAuthenticatedAt(Instant lastAuthenticatedAt) {
         this.lastAuthenticatedAt = lastAuthenticatedAt;
+    }
+
+    public UserRole getRole() {
+        return role;
+    }
+
+    public void setRole(UserRole role) {
+        this.role = role;
     }
 
     public EmailDeliverabilityStatus getEmailDeliverabilityStatus() {

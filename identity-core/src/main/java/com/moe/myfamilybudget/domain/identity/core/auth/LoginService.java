@@ -107,7 +107,7 @@ public class LoginService {
 
         rateLimiter.recordSuccess(email);
         users.save(new IdentityUser(user.id(), user.email(), user.emailVerified(), user.passwordHash(),
-                user.createdAt(), clock.instant()));
+                user.createdAt(), clock.instant(), user.role()));
         lifecycleService.resetInactivityOnLogin(user.id());
         auditService.record(user.id(), SecurityEventType.LOGIN_SUCCESS, null);
         return new LoginResult(user.id(), membership.workspaceId(), issued.rawToken());

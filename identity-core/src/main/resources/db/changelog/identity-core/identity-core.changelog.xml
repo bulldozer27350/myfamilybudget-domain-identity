@@ -323,4 +323,19 @@
         </addColumn>
     </changeSet>
 
+    <!--
+        Rôle applicatif (USER/ADMIN), en préparation du futur tableau de bord d'observabilité
+        (logs, événements de sécurité de tous les Workspaces), réservé au rôle ADMIN. Aucun
+        utilisateur existant ne devient ADMIN par cette migration (defaultValue USER) : la
+        promotion se fait uniquement via AdminBootstrapRunner (MyFamilyBudget/bootstrap),
+        piloté par la configuration serveur, jamais par un endpoint applicatif.
+    -->
+    <changeSet id="identity-core-7-user-role" author="dashboard-observabilite">
+        <addColumn tableName="identity_user">
+            <column name="role" type="VARCHAR(16)" defaultValue="USER">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
 </databaseChangeLog>
