@@ -18,6 +18,9 @@
     }
   ],
   "commits_since_last_tag": [
+    "fix(auth): émettre SecurityEventType.LOGIN_THROTTLED lors d'un verrouillage",
+    "feat(auth): journaliser les événements de sécurité en plus de leur persistance",
+    "chore: met a jour version-suggestion.json (REL-050) [skip ci]",
     "feat(auth): ajoute la connexion, la validation d'e-mail et la réinitialisation du mot de passe",
     "fix(identity): ajoute les adaptateurs JPA manquants et préserve les verrous optimistes",
     "chore: met a jour version-suggestion.json (REL-050) [skip ci]",
